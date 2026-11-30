@@ -1,5 +1,3 @@
-[README_back.md](https://github.com/user-attachments/files/35591775/README_back.md)# MineStore · Backend
-
 API REST de **MineStore**, una tienda de Minecraft donde se compra con la moneda emblemática del juego: la **esmeralda**. Está construida con Spring Boot, protegida con JWT y documentada con Swagger.
 
 - **API desplegada (Render):** https://minestore-back.onrender.com
