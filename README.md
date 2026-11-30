@@ -106,7 +106,7 @@ Ejemplo de `.env`:
 DB_URL=jdbc:postgresql://localhost:5432/minestore
 DB_USERNAME=postgres
 DB_PASSWORD=tu_contraseña
-CORS_ORIGINS=http://localhost:5173,https://<dominio-del-front>.vercel.app
+CORS_ORIGINS=http://localhost:5173,https://minestore-front.vercel.app
 ```
 
 Hibernate crea y actualiza las tablas automáticamente (`ddl-auto: update`).
