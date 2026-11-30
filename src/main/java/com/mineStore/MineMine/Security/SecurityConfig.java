@@ -36,8 +36,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/auth/**", "/api/v2/auth/**", "/api/health**") .permitAll()
 
                 .requestMatchers(HttpMethod.POST,
-                        "/api/v1/usuarios/**", "/api/v1/roles/**", "/api/v1/regiones/**", "/api/v1/comunas/**",
-                        "/api/v2/usuarios/**", "/api/v2/roles/**", "/api/v2/regiones/**", "/api/v2/comunas/**"
+                        "/api/v1/usuarios/**",  "/api/v1/regiones/**", "/api/v1/comunas/**",
+                        "/api/v2/usuarios/**", "/api/v2/regiones/**", "/api/v2/comunas/**"
                 ).permitAll()
 
                 .requestMatchers(HttpMethod.GET,
@@ -52,12 +52,18 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST,
                         "/api/v1/ventas/**", "/api/v1/detalles/**",
                         "/api/v2/ventas/**", "/api/v2/detalles/**"
-                ).hasAnyRole("CLIENTE", "ADMIN")
+                ).hasAnyRole("CLIENTE", "ADMIN", "VENDEDOR")
+
+                .requestMatchers(HttpMethod.POST,
+                        "/api/v1/productos/**", "/api/v1/imagenes/**",
+                        "/api/v2/productos/**", "/api/v2/imagenes/**"
+                ).hasRole("VENDEDOR")
+
 
                 .requestMatchers(HttpMethod.GET,
                         "/api/v1/ventas/**", "/api/v1/detalles/**",
                         "/api/v2/ventas/**", "/api/v2/detalles/**"
-                ).hasAnyRole("CLIENTE", "ADMIN")
+                ).hasAnyRole("CLIENTE", "ADMIN", "VENDEDOR")
                 
                 .anyRequest().hasRole("ADMIN")
             )
