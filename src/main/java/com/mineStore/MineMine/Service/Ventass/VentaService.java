@@ -7,7 +7,9 @@ import org.springframework.stereotype.Service;
 
 import com.mineStore.MineMine.DTO.Ventass.VentaDTO;
 import com.mineStore.MineMine.Model.Detalle;
+import com.mineStore.MineMine.Model.Productoss.Productos;
 import com.mineStore.MineMine.Model.Ventass.Venta;
+import com.mineStore.MineMine.Repository.Productoss.ProductosRepository;
 import com.mineStore.MineMine.Repository.Ventass.VentaRepository;
 import com.mineStore.MineMine.Service.DetalleService;
 
@@ -24,6 +26,9 @@ public class VentaService {
 
     @Autowired
     private DetalleService detalleService;
+
+    @Autowired
+    private ProductosRepository productosRepository;
 
     private VentaDTO convertirDTO(Venta venta) {
         VentaDTO dto = new VentaDTO();
@@ -79,6 +84,17 @@ public class VentaService {
             double totalCalculado = 0.0;
             for (Detalle d : venta.getDetalles()) {
                 d.setVenta(venta);
+                if (d.getProducto() != null && d.getProducto().getId_producto() != null) {
+                    Productos producto = productosRepository.findById(d.getProducto().getId_producto())
+                            .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + d.getProducto().getId_producto()));
+                    int cantidadComprada = d.getCantidad() != null ? d.getCantidad() : 1;
+                    if (producto.getStockProducto() < cantidadComprada) {
+                        throw new RuntimeException("Stock insuficiente para: " + producto.getNombreProducto());
+                    }
+                    producto.setStockProducto(producto.getStockProducto() - cantidadComprada);
+                    productosRepository.save(producto);
+                    d.setProducto(producto);
+                }
                 if (d.getSubtotal() == null && d.getCantidad() != null && d.getPrecioUnitario() != null) {
                     d.setSubtotal(d.getCantidad() * d.getPrecioUnitario());
                 }
